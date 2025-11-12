@@ -1,0 +1,9 @@
+MONGO_URI=mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/mydatabase
+DB_NAME=work_tracker
+JWT_SECRET=cb322ece432ba9dd8beaa9f22183a235d7d313f8b66c344a8ea1c4e1ea100cd986328340699baa64a9070d883df95f6ad41f40ee27f089c9e521eb4e8f2bda34
+CORS_ORIGIN=*
+PORT=10000
+
+
+
+
