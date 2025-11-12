@@ -15,7 +15,27 @@ const MONGO_URI = process.env.MONGO_URI;
 const JWT_SECRET = process.env.JWT_SECRET || "dev_secret_change_me";
 const CORS_ORIGIN = process.env.CORS_ORIGIN || "*";
 
-app.use(cors({ origin: CORS_ORIGIN, credentials: false }));
+// ✅ Secure CORS setup
+const allowedOrigins = [
+  process.env.CORS_ORIGIN,
+  "https://helpful-bombolone-11bcb9.netlify.app", // Your Netlify frontend
+  "http://localhost:5500", // Local test
+  "http://127.0.0.1:5500"
+];
+
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      // Allow requests with no origin (e.g. mobile apps or Postman)
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin)) return callback(null, true);
+      return callback(new Error("Not allowed by CORS"));
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
+
 app.use(express.json({ limit: "2mb" }));
 
 // Storage layer: MongoDB (when MONGO_URI provided) OR in-memory fallback
